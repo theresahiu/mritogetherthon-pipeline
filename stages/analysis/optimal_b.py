@@ -15,6 +15,7 @@ dwi = np.squeeze(nib.load(FILE_DWI).get_fdata())
 mask = dwi[..., 0] > 200 
 ii, jj = np.where(mask)
 
+np.save("/home/mri/team/stages/analysis/full_signals_final.npy", dwi.squeeze()[mask, :])
 
 subprocess.run(
     [
@@ -24,7 +25,7 @@ subprocess.run(
         f"ADW{len(BVALS)}",
         "--config",
         "/home/mri/team/stages/analysis/apply_default.yaml",
-        "data.input=/home/mri/team/stages/analysis/full_signals_test.npy",
+        "data.input=/home/mri/team/stages/analysis/full_signals_final.npy",
         f"task_network={out}/trained_task_network.pt",
     ],
     check=True,

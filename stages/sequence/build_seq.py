@@ -20,7 +20,6 @@ te = 30e-3                                          # [s] ~ 3*T1
 tr = 4.0                                            # [s], for all slices together
 n_reps = 2
 optimal_bvalues = [
-    0,
     1,
     3,
     9,
